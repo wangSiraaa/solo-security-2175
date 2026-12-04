@@ -97,6 +97,41 @@ python3 -m remediation_desk correct-advisory --file examples/correct-advisory.js
 2. 新的现场清单证明旧 PID `6101 EXITED`、新 PID `6201` 运行 `2.0.0-fictional` → 即使没有单独维修回执，也直接开立过 `CL-BING-BRIEF-FINAL`。
 3. 后续清单显示旧版本 `1.9.4` 和旧运行副本 PID `6301 RUNNING`，且备用机外借 → 工单重开，旧结单当前无效，`promise.status=IMPOSSIBLE`。借备用机给别人不是整改，也不能继续承诺不停业换件。
 
+## 纸样调校续办业务（跨班检查点，`calibration`）
+
+馆方向这台本地模拟器接入了具名业务 **`PAPER-PATTERN-CAL-CONTINUATION`（纸样调校续办业务）**，
+实现于 `remediation_desk/calibration.py`，台账为 `data/calibration.json`（可 `--data` 另指）。
+它直接读取 `data/desk.json` 的真实清点与回执做证据接地，复用同一套“成功回执才算已做、
+历史只追加、代际不自动转移”的纪律：
+
+- **检查点链**：`CP-ZERO-OLD`（旧代校零，单档）→ `CP-MEASURE-SAMPLE-OLD`（旧代测样板）；
+  新代链为 `CP-ZERO-NEW-STAGE-1/2`（校零两档）→ `CP-MEASURE-NEW`。
+- **接班准备席** `review_order` 对照演练步骤、实际机位和现场回执，把每个步骤签为
+  `REUSABLE / REDO / NOT_STARTED`，并给出 `resume_checkpoint`。
+- **次班训练席**的写动作带全部门闸：成功现场回执（`ACTION_ONLY` 与 `PAPER_BACKFILL` 永不晋升）、
+  学员对具体样板的当前许可（授权/撤销为追加事件流，签署时重算）、班次时间、
+  治具独占借出/交还事件链、新代两档容量。
+- **两种接管服务**：`KEEP_OLD_LINE`（保住按旧代校准的合规独立备用环境，少重做但独占旧治具，
+  必须先测完并交还，另一堂课才能用）与 `REBUILD_NEW_LINE`（新代两档重建；截止前只空一档时
+  如实开 `DEBT` 挂欠，下午条件齐备后同一新单完成末次测量并核销）。
+- 种子内置题目全部情形：接续单 `COURSE-CONT-01`（早班旧代真校零、测样未做）、
+  另一堂课 `COURSE-DEMO-02`（旧治具演示，排在交还之后）、新单 `COURSE-NEW-03`
+  （上午挂欠、下午走通）、反例 `COURSE-FAKE-04`（校零当时并未真完成+后补纸）、
+  反例 `COURSE-REVOKE-05`（早班实证为真但晚班学员对该样板许可被单独撤销）。
+
+```bash
+./caldesk seed                       # 生成接班态台账 data/calibration.json
+./caldesk handover                   # 打印接续检查点与逐步骤签核
+./caldesk run                        # 训练席真办五张课单并保存（幂等，可重复）
+./caldesk verify                     # 25 条不变量；全过退出码 0
+python3 -m remediation_desk calib-run --json   # 等价的主 CLI 入口
+python3 -m unittest discover -s tests -v        # 37 个测试（整改台 14 + 调校 23）
+```
+
+第二天的结论与证据明细见 **[`HANDOVER-CALIBRATION.md`](HANDOVER-CALIBRATION.md)**：
+从 `CP-MEASURE-SAMPLE-OLD`（旧代测样板）接续，选接管服务 A，先完成测量与治具交还再放行演示课；
+新单上午挂欠、下午补齐；两个反例均被引擎拒绝签通过。
+
 ## 代码结构
 
 - `remediation_desk/versions.py`：虚构版本和区间。
@@ -106,5 +141,9 @@ python3 -m remediation_desk correct-advisory --file examples/correct-advisory.js
 - `remediation_desk/scheduling.py`：今晚窗口和临时停用决策。
 - `remediation_desk/views.py`：按机号查单和工程师看板。
 - `remediation_desk/seed.py`：三台机器的完整纸面重演。
+- `remediation_desk/calibration.py`：纸样调校续办业务（接地、检查点签核、接管选择、
+  训练席办理引擎、挂欠、不变量核验与 CLI）。
 - `main.py` / `desk`：根目录入口和 shell 包装脚本。
-- `tests/test_desk.py`：14 个标准库单元测试。
+- `caldesk`：纸样调校续办服务的 shell 包装脚本。
+- `tests/test_desk.py`：14 个整改台单元测试。
+- `tests/test_calibration.py`：23 个调校续办单元测试。

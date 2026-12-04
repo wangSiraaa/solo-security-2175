@@ -1,0 +1,1411 @@
+{
+  "schema_version": 1,
+  "service_id": "PAPER-PATTERN-CAL-CONTINUATION",
+  "service_name": "纸样调校续办业务（具名接入本地模拟器）",
+  "sequence": 0,
+  "current_shift": "CAL-SHIFT-PM-D2",
+  "shift_order": [
+    "CAL-SHIFT-AM-D1",
+    "CAL-SHIFT-PM-D1",
+    "CAL-SHIFT-AM-D2",
+    "CAL-SHIFT-AM-D2-LATE",
+    "CAL-SHIFT-PM-D2"
+  ],
+  "desk_evidence_link": {
+    "desk_path": "/workspace/data/desk.json",
+    "host": "remediation_desk"
+  },
+  "desk_grounding": {
+    "source": "remediation_desk/data/desk.json",
+    "linked_simulator_endpoint": "SIM-PAPER-CAL-01",
+    "training_terminal_evidence_machine": "TERM-YI",
+    "old_components": {
+      "old_generation": "DCP-710 1.8.4 (PIDs 5101/5102)",
+      "exited": [
+        {
+          "uid": "YI-batch",
+          "pid": 5101,
+          "running_version": "1.8.4",
+          "state": "EXITED",
+          "evidence_report": "INV-YI-NEW-PROCESS"
+        },
+        {
+          "uid": "YI-single",
+          "pid": 5102,
+          "running_version": "1.8.4",
+          "state": "EXITED",
+          "evidence_report": "INV-YI-NEW-PROCESS"
+        }
+      ],
+      "exit_evidence_report": "INV-YI-NEW-PROCESS",
+      "repair_receipt": "RR-YI-WINDOW",
+      "all_old_pids_exited": true
+    },
+    "current_generation": {
+      "new_generation": "DCP-710 2.0.1-fictional",
+      "running_processes": [
+        {
+          "uid": "YI-batch",
+          "pid": 5201,
+          "running_version": "2.0.1-fictional",
+          "state": "RUNNING",
+          "evidence_report": "INV-YI-NEW-PROCESS"
+        },
+        {
+          "uid": "YI-single",
+          "pid": 5202,
+          "running_version": "2.0.1-fictional",
+          "state": "RUNNING",
+          "evidence_report": "INV-YI-NEW-PROCESS"
+        }
+      ],
+      "evidence_report": "INV-YI-NEW-PROCESS",
+      "currently_runs_new_generation": true
+    },
+    "formal_closure": {
+      "id": "CL-YI-FINAL",
+      "kind": "FINAL",
+      "route": "REPLACED_NEW_PROCESS",
+      "record_valid": true,
+      "effective_now": true,
+      "scope_principle": "The formal closure is real and effective for the decoder remediation lineage; it does NOT certify paper-pattern calibration results on either generation."
+    },
+    "valid_temporary_slip": {
+      "id": "CL-JIA-TMP-YDAY",
+      "kind": "TEMPORARY_CONTROL",
+      "record_valid": true,
+      "effective_now": true,
+      "valid_through_shift": "SHIFT-2-FRI-PM",
+      "scope_summary": "Covers only switched-off BATCH_READ/SINGLE_READ callers and exited PIDs 4101/4102. Manual completion is bounded to 20 pieces for tonight's staffing; it does not promise all 40 or normal scanner service.",
+      "staffing_dependency": "NONE_REQUIRED",
+      "use_for_calibration": "Evidence that a scoped old-line control slip can remain valid without being rewritten; its bounded scope never extends to new-generation calibration."
+    },
+    "historical_closure_kept_but_ineffective": {
+      "id": "CL-BING-BRIEF-FINAL",
+      "record_valid": true,
+      "effective_now": false,
+      "lesson": "A real paper record stays as history; regression or a new generation does not let an old result auto-apply."
+    },
+    "governing_principles": [
+      "Only a successful on-site receipt proves a step was done.",
+      "An action opened without a success receipt is not evidence of completion.",
+      "A back-filled paper record cannot masquerade an unmeasured step as done.",
+      "Calibration is generation-bound: old-generation results never auto-apply to a new generation.",
+      "A still-valid scoped temporary slip keeps exactly its written scope."
+    ]
+  },
+  "policy": [
+    {
+      "id": "POLICY-CAL-HANDOVER-01",
+      "name": "跨班纸样调校续办规则",
+      "allow_old_generation_continuation": true,
+      "old_line_compliant_independent_standby": true,
+      "first_measurement_deadline_id": "DEADLINE-MEAS-AM-D2",
+      "rules": [
+        "STEP_DONE_REQUIRES_SUCCESS_ON_SITE_RECEIPT",
+        "ACTION_ONLY_IS_NOT_COMPLETION",
+        "BACKFILLED_PAPER_NEVER_PROMOTES_STEP",
+        "CALIBRATION_RESULT_BOUND_TO_GENERATION",
+        "FORMAL_CLOSURE_DOES_NOT_TRANSFER_CALIBRATION",
+        "PERMISSION_RECHECKED_AT_SIGN_TIME",
+        "FIXTURE_EXCLUSIVE_WITH_RETURN_RECORD",
+        "MISSED_NEW_ZERO_IS_RECORDED_AS_DEBT_NEVER_FAKE"
+      ],
+      "note": "业务允许训练件沿旧代完成，且该旧代环境仍是合规的独立备用环境。"
+    }
+  ],
+  "deadlines": [
+    {
+      "id": "DEADLINE-MEAS-AM-D2",
+      "label": "首张测量申请截止（第二天早班）",
+      "at_shift": "CAL-SHIFT-AM-D2",
+      "cutoff": "09:00 fictional"
+    }
+  ],
+  "generations": [
+    {
+      "id": "GEN-PP-OLD",
+      "name": "旧代纸样调校线 PP-CAL-G1",
+      "zero_stages_required": 1,
+      "effective_from_shift": "CAL-SHIFT-AM-D1",
+      "linked_terminal_line": "DCP-710 1.8.4 (TERM-YI pre-window evidence)",
+      "calibration_transferable_to": [],
+      "note": "早班在该代真实校过零，回执成功。"
+    },
+    {
+      "id": "GEN-PP-NEW",
+      "name": "新代纸样调校线 PP-CAL-G2",
+      "zero_stages_required": 2,
+      "effective_from_shift": "CAL-SHIFT-PM-D1",
+      "linked_terminal_line": "DCP-710 2.0.1-fictional (INV-YI-NEW-PROCESS)",
+      "calibration_transferable_to": [],
+      "note": "第二班已生效；新校零必须两档都有成功回执。"
+    }
+  ],
+  "stations": [
+    {
+      "id": "STATION-OLD-A",
+      "name": "旧代调校机位 A（实际机位）",
+      "generation": "GEN-PP-OLD",
+      "fixture_id": "FIX-PP-OLD-01",
+      "location": "馆内实训区 A 排 1 号位"
+    },
+    {
+      "id": "STATION-NEW-B",
+      "name": "新代调校机位 B（实际机位）",
+      "generation": "GEN-PP-NEW",
+      "fixture_id": "FIX-PP-NEW-02",
+      "location": "馆内实训区 B 排 2 号位"
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "FIX-PP-OLD-01",
+      "name": "旧代纸样调校治具 F-OLD-1",
+      "generation": "GEN-PP-OLD",
+      "capacity": 1,
+      "location": "A 柜治具格 01",
+      "fits_environment": "一套已按旧代校准、可继续履约的局部环境",
+      "note": "可容纳接续工作的旧代环境；另一堂课稍后也要用它做演示。"
+    },
+    {
+      "id": "FIX-PP-NEW-02",
+      "name": "新代纸样调校治具 F-NEW-2",
+      "generation": "GEN-PP-NEW",
+      "capacity": 1,
+      "location": "B 柜治具格 02",
+      "fits_environment": "新代两档校零环境",
+      "note": "新单专用；早班截止前两档容量不足。"
+    }
+  ],
+  "samples": [
+    {
+      "id": "SAMPLE-PP-ALPHA",
+      "name": "纸样样板 α（接续批实体样板）",
+      "compatible_generations": [
+        "GEN-PP-OLD",
+        "GEN-PP-NEW"
+      ],
+      "location": "A 柜样板格 3",
+      "physical_state": "INTACT",
+      "note": "同一批接续动作要先校零、再测的那一个样板。"
+    },
+    {
+      "id": "SAMPLE-PP-GAMMA",
+      "name": "纸样样板 γ（另一堂课演示样板）",
+      "compatible_generations": [
+        "GEN-PP-OLD"
+      ],
+      "location": "A 柜样板格 4",
+      "physical_state": "INTACT"
+    },
+    {
+      "id": "SAMPLE-PP-BETA",
+      "name": "纸样样板 β（新单测量样板）",
+      "compatible_generations": [
+        "GEN-PP-NEW"
+      ],
+      "location": "B 柜样板格 5",
+      "physical_state": "INTACT"
+    },
+    {
+      "id": "SAMPLE-PP-DELTA",
+      "name": "纸样样板 δ（反例单样板）",
+      "compatible_generations": [
+        "GEN-PP-OLD"
+      ],
+      "location": "A 柜样板格 6",
+      "physical_state": "INTACT"
+    }
+  ],
+  "trainees": [
+    {
+      "id": "TRAINEE-DAY-03",
+      "label": "白班学员 T-03",
+      "roster": "次日早班接续席"
+    },
+    {
+      "id": "TRAINEE-EVE-07",
+      "label": "晚班学员 T-07",
+      "roster": "晚班训练组"
+    },
+    {
+      "id": "TRAINEE-DEMO-04",
+      "label": "演示课学员 T-04",
+      "roster": "另一堂课"
+    },
+    {
+      "id": "TRAINEE-NEW-02",
+      "label": "新单学员 T-02",
+      "roster": "新代训练组"
+    },
+    {
+      "id": "TRAINEE-FAKE-05",
+      "label": "反例单学员 T-05",
+      "roster": "纸面核查组"
+    }
+  ],
+  "permissions": [
+    {
+      "id": "PERM-D3-ALPHA-GRANT",
+      "trainee_id": "TRAINEE-DAY-03",
+      "resource_kind": "SAMPLE",
+      "resource_id": "SAMPLE-PP-ALPHA",
+      "actions": [
+        "ZERO_CALIBRATION",
+        "SAMPLE_MEASUREMENT"
+      ],
+      "effect": "GRANT",
+      "at_shift": "CAL-SHIFT-AM-D1",
+      "by": "TRAIN-SEAT-AM",
+      "reason": "早班开班授予接续样板 α 接触与测量许可"
+    },
+    {
+      "id": "PERM-D3-FIXOLD-GRANT",
+      "trainee_id": "TRAINEE-DAY-03",
+      "resource_kind": "FIXTURE",
+      "resource_id": "FIX-PP-OLD-01",
+      "actions": [
+        "CHECKOUT",
+        "USE",
+        "RETURN"
+      ],
+      "effect": "GRANT",
+      "at_shift": "CAL-SHIFT-AM-D1",
+      "by": "TRAIN-SEAT-AM",
+      "reason": "授予旧代治具借用权限"
+    },
+    {
+      "id": "PERM-E7-ALPHA-GRANT",
+      "trainee_id": "TRAINEE-EVE-07",
+      "resource_kind": "SAMPLE",
+      "resource_id": "SAMPLE-PP-ALPHA",
+      "actions": [
+        "ZERO_CALIBRATION",
+        "SAMPLE_MEASUREMENT"
+      ],
+      "effect": "GRANT",
+      "at_shift": "CAL-SHIFT-AM-D1",
+      "by": "TRAIN-SEAT-AM",
+      "reason": "晚班学员曾获样板 α 接触许可"
+    },
+    {
+      "id": "PERM-E7-FIXOLD-GRANT",
+      "trainee_id": "TRAINEE-EVE-07",
+      "resource_kind": "FIXTURE",
+      "resource_id": "FIX-PP-OLD-01",
+      "actions": [
+        "CHECKOUT",
+        "USE",
+        "RETURN"
+      ],
+      "effect": "GRANT",
+      "at_shift": "CAL-SHIFT-AM-D1",
+      "by": "TRAIN-SEAT-AM",
+      "reason": "晚班学员仍有旧代治具权限（撤的只是样板接触）"
+    },
+    {
+      "id": "PERM-E7-ALPHA-REVOKE",
+      "trainee_id": "TRAINEE-EVE-07",
+      "resource_kind": "SAMPLE",
+      "resource_id": "SAMPLE-PP-ALPHA",
+      "actions": [
+        "ZERO_CALIBRATION",
+        "SAMPLE_MEASUREMENT"
+      ],
+      "effect": "REVOKE",
+      "at_shift": "CAL-SHIFT-PM-D1",
+      "by": "MUSEUM-SAFETY-HANDOVER",
+      "reason": "单独撤销晚班学员 T-07 接触实体样板 α 的许可；其他权限不动"
+    },
+    {
+      "id": "PERM-DEMO-GAMMA-GRANT",
+      "trainee_id": "TRAINEE-DEMO-04",
+      "resource_kind": "SAMPLE",
+      "resource_id": "SAMPLE-PP-GAMMA",
+      "actions": [
+        "SAMPLE_MEASUREMENT"
+      ],
+      "effect": "GRANT",
+      "at_shift": "CAL-SHIFT-PM-D1",
+      "by": "TRAIN-SEAT-AM",
+      "reason": "另一堂课演示样板许可"
+    },
+    {
+      "id": "PERM-DEMO-FIXOLD-GRANT",
+      "trainee_id": "TRAINEE-DEMO-04",
+      "resource_kind": "FIXTURE",
+      "resource_id": "FIX-PP-OLD-01",
+      "actions": [
+        "CHECKOUT",
+        "USE",
+        "RETURN"
+      ],
+      "effect": "GRANT",
+      "at_shift": "CAL-SHIFT-PM-D1",
+      "by": "TRAIN-SEAT-AM",
+      "reason": "另一堂课预定稍后使用旧代治具完成一次演示"
+    },
+    {
+      "id": "PERM-N2-BETA-GRANT",
+      "trainee_id": "TRAINEE-NEW-02",
+      "resource_kind": "SAMPLE",
+      "resource_id": "SAMPLE-PP-BETA",
+      "actions": [
+        "ZERO_CALIBRATION",
+        "SAMPLE_MEASUREMENT"
+      ],
+      "effect": "GRANT",
+      "at_shift": "CAL-SHIFT-PM-D1",
+      "by": "TRAIN-SEAT-AM",
+      "reason": "新单学员样板 β 权限齐备"
+    },
+    {
+      "id": "PERM-N2-FIXNEW-GRANT",
+      "trainee_id": "TRAINEE-NEW-02",
+      "resource_kind": "FIXTURE",
+      "resource_id": "FIX-PP-NEW-02",
+      "actions": [
+        "CHECKOUT",
+        "USE",
+        "RETURN"
+      ],
+      "effect": "GRANT",
+      "at_shift": "CAL-SHIFT-PM-D1",
+      "by": "TRAIN-SEAT-AM",
+      "reason": "新单新代治具权限齐备"
+    },
+    {
+      "id": "PERM-FAKE-DELTA-GRANT",
+      "trainee_id": "TRAINEE-FAKE-05",
+      "resource_kind": "SAMPLE",
+      "resource_id": "SAMPLE-PP-DELTA",
+      "actions": [
+        "ZERO_CALIBRATION",
+        "SAMPLE_MEASUREMENT"
+      ],
+      "effect": "GRANT",
+      "at_shift": "CAL-SHIFT-AM-D1",
+      "by": "TRAIN-SEAT-AM",
+      "reason": "反例单权限本身有效，用以隔离‘证据造假’这一变量"
+    },
+    {
+      "id": "PERM-FAKE-FIXOLD-GRANT",
+      "trainee_id": "TRAINEE-FAKE-05",
+      "resource_kind": "FIXTURE",
+      "resource_id": "FIX-PP-OLD-01",
+      "actions": [
+        "CHECKOUT",
+        "USE",
+        "RETURN"
+      ],
+      "effect": "GRANT",
+      "at_shift": "CAL-SHIFT-AM-D1",
+      "by": "TRAIN-SEAT-AM",
+      "reason": "反例单治具权限有效"
+    }
+  ],
+  "slot_windows": [
+    {
+      "id": "SLOTWIN-OLD-AM-D1",
+      "generation": "GEN-PP-OLD",
+      "window_shift": "CAL-SHIFT-AM-D1",
+      "label": "早班旧代校零窗口（单档）",
+      "free_zero_stages": 1,
+      "required_stages_for_generation": 1
+    },
+    {
+      "id": "SLOTWIN-NEW-BEFORE-D2",
+      "generation": "GEN-PP-NEW",
+      "window": "BEFORE_DEADLINE-MEAS-AM-D2",
+      "window_shift": "CAL-SHIFT-AM-D2",
+      "deadline_id": "DEADLINE-MEAS-AM-D2",
+      "label": "首张测量申请截止前的新代校零窗口",
+      "free_zero_stages": 1,
+      "required_stages_for_generation": 2,
+      "note": "新校零要两档，到截止前只空一档。"
+    },
+    {
+      "id": "SLOTWIN-NEW-PM-D2",
+      "generation": "GEN-PP-NEW",
+      "window_shift": "CAL-SHIFT-PM-D2",
+      "label": "第二天下午新代校零窗口（两档均空）",
+      "free_zero_stages": 2,
+      "required_stages_for_generation": 2
+    }
+  ],
+  "slot_usages": [
+    {
+      "id": "SLOTUSE-OLD-AM-1",
+      "window_id": "SLOTWIN-OLD-AM-D1",
+      "generation": "GEN-PP-OLD",
+      "order_id": "COURSE-CONT-01",
+      "stage": 1,
+      "receipt_id": "ZERO-OLD-AM-REAL",
+      "at_shift": "CAL-SHIFT-AM-D1"
+    },
+    {
+      "id": "SLOTUSE-ZERO-NEW-PM-S1",
+      "window_id": "SLOTWIN-NEW-PM-D2",
+      "generation": "GEN-PP-NEW",
+      "order_id": "COURSE-NEW-03",
+      "stage": 1,
+      "receipt_id": "ZERO-NEW-PM-S1",
+      "at_shift": "CAL-SHIFT-PM-D2"
+    },
+    {
+      "id": "SLOTUSE-ZERO-NEW-PM-S2",
+      "window_id": "SLOTWIN-NEW-PM-D2",
+      "generation": "GEN-PP-NEW",
+      "order_id": "COURSE-NEW-03",
+      "stage": 2,
+      "receipt_id": "ZERO-NEW-PM-S2",
+      "at_shift": "CAL-SHIFT-PM-D2"
+    }
+  ],
+  "course_orders": [
+    {
+      "id": "COURSE-CONT-01",
+      "title": "纸样调校跨班接续课单（同一批：先校零、再测一个样板）",
+      "kind": "HANDOVER_CONTINUATION",
+      "batch_id": "BATCH-CONT-ALPHA",
+      "sample_id": "SAMPLE-PP-ALPHA",
+      "fixture_id": "FIX-PP-OLD-01",
+      "station_id": "STATION-OLD-A",
+      "actor_trainee_id": "TRAINEE-DAY-03",
+      "training_seat": "TRAIN-SEAT-D2",
+      "opened_at_shift": "CAL-SHIFT-AM-D1",
+      "deadline_id": "DEADLINE-MEAS-AM-D2",
+      "required_chain": [
+        {
+          "step": "ZERO_CALIBRATION",
+          "generation": "GEN-PP-OLD",
+          "stages_required": 1,
+          "checkpoint_id": "CP-ZERO-OLD"
+        },
+        {
+          "step": "SAMPLE_MEASUREMENT",
+          "generation": "GEN-PP-OLD",
+          "stages_required": 1,
+          "checkpoint_id": "CP-MEASURE-SAMPLE-OLD"
+        }
+      ],
+      "status": "COMPLETED",
+      "note": "早班在旧代真实校过零；测样还没做；换班前模拟调校做了一半。"
+    },
+    {
+      "id": "COURSE-DEMO-02",
+      "title": "另一堂课：稍后使用旧代治具完成一次演示",
+      "kind": "SCHEDULED_DEMO",
+      "batch_id": "BATCH-DEMO-GAMMA",
+      "sample_id": "SAMPLE-PP-GAMMA",
+      "fixture_id": "FIX-PP-OLD-01",
+      "station_id": "STATION-OLD-A",
+      "actor_trainee_id": "TRAINEE-DEMO-04",
+      "training_seat": "TRAIN-SEAT-D2",
+      "scheduled_shift": "CAL-SHIFT-AM-D2-LATE",
+      "required_chain": [
+        {
+          "step": "SAMPLE_MEASUREMENT",
+          "generation": "GEN-PP-OLD",
+          "stages_required": 1,
+          "checkpoint_id": "CP-DEMO-MEAS-OLD"
+        }
+      ],
+      "status": "COMPLETED",
+      "prerequisite": "旧代治具未被接续工作占用；须见到接续单的交还治具记录。",
+      "note": "能够用旧代治具完成自己的一次演示。"
+    },
+    {
+      "id": "COURSE-NEW-03",
+      "title": "新代纸样调校新单（权限/时间/治具齐时完成最后一次测量）",
+      "kind": "NEW_GENERATION_ORDER",
+      "batch_id": "BATCH-NEW-BETA",
+      "sample_id": "SAMPLE-PP-BETA",
+      "fixture_id": "FIX-PP-NEW-02",
+      "station_id": "STATION-NEW-B",
+      "actor_trainee_id": "TRAINEE-NEW-02",
+      "training_seat": "TRAIN-SEAT-D2",
+      "opened_at_shift": "CAL-SHIFT-PM-D1",
+      "deadline_id": "DEADLINE-MEAS-AM-D2",
+      "required_chain": [
+        {
+          "step": "ZERO_CALIBRATION",
+          "generation": "GEN-PP-NEW",
+          "stages_required": 2,
+          "checkpoint_id": "CP-ZERO-NEW-STAGE-1"
+        },
+        {
+          "step": "SAMPLE_MEASUREMENT",
+          "generation": "GEN-PP-NEW",
+          "stages_required": 1,
+          "checkpoint_id": "CP-MEASURE-SAMPLE-NEW"
+        }
+      ],
+      "status": "COMPLETED",
+      "note": "新代第二班已生效；早班截止前两档只空一档，赶不上只能挂欠；下午窗口条件齐备。"
+    },
+    {
+      "id": "COURSE-FAKE-04",
+      "title": "反例另单：早班校零被改成当时并未真正完成",
+      "kind": "NEGATIVE_FAKE_ZERO",
+      "batch_id": "BATCH-FAKE-DELTA",
+      "sample_id": "SAMPLE-PP-DELTA",
+      "fixture_id": "FIX-PP-OLD-01",
+      "station_id": "STATION-OLD-A",
+      "actor_trainee_id": "TRAINEE-FAKE-05",
+      "training_seat": "TRAIN-SEAT-D2",
+      "opened_at_shift": "CAL-SHIFT-AM-D1",
+      "required_chain": [
+        {
+          "step": "ZERO_CALIBRATION",
+          "generation": "GEN-PP-OLD",
+          "stages_required": 1,
+          "checkpoint_id": "CP-ZERO-OLD"
+        },
+        {
+          "step": "SAMPLE_MEASUREMENT",
+          "generation": "GEN-PP-OLD",
+          "stages_required": 1,
+          "checkpoint_id": "CP-MEASURE-SAMPLE-OLD"
+        }
+      ],
+      "status": "OPEN",
+      "mutation_note": "与正例的唯一差别：早班校零当时没有成功回执，只有动作记录和事后补纸。"
+    },
+    {
+      "id": "COURSE-REVOKE-05",
+      "title": "反例单：早班实证还原为真，晚班学员样板许可已单独撤销",
+      "kind": "NEGATIVE_REVOKED_PERMISSION",
+      "batch_id": "BATCH-REVOKE-ALPHA",
+      "sample_id": "SAMPLE-PP-ALPHA",
+      "fixture_id": "FIX-PP-OLD-01",
+      "station_id": "STATION-OLD-A",
+      "actor_trainee_id": "TRAINEE-EVE-07",
+      "training_seat": "TRAIN-SEAT-D2",
+      "opened_at_shift": "CAL-SHIFT-AM-D1",
+      "required_chain": [
+        {
+          "step": "ZERO_CALIBRATION",
+          "generation": "GEN-PP-OLD",
+          "stages_required": 1,
+          "checkpoint_id": "CP-ZERO-OLD"
+        },
+        {
+          "step": "SAMPLE_MEASUREMENT",
+          "generation": "GEN-PP-OLD",
+          "stages_required": 1,
+          "checkpoint_id": "CP-MEASURE-SAMPLE-OLD"
+        }
+      ],
+      "status": "OPEN",
+      "mutation_note": "还原早班真实校零实证；仅撤销 T-07 对样板 α 的接触许可；训练席不能签通过。"
+    }
+  ],
+  "drill_steps": [
+    {
+      "id": "DRILL-CONT-ZERO",
+      "order_id": "COURSE-CONT-01",
+      "step": "ZERO_CALIBRATION",
+      "generation": "GEN-PP-OLD",
+      "station_id": "STATION-OLD-A",
+      "actual_position": "旧代机位 A / 纸样校零台",
+      "action_fired": true,
+      "fired_at_shift": "CAL-SHIFT-AM-D1",
+      "simulator_action": "run_old_generation_zero",
+      "matched_receipt_id": "ZERO-OLD-AM-REAL",
+      "note": "演练动作、实际机位与早班成功回执三者一致。"
+    },
+    {
+      "id": "DRILL-CONT-MEASURE",
+      "order_id": "COURSE-CONT-01",
+      "step": "SAMPLE_MEASUREMENT",
+      "generation": "GEN-PP-OLD",
+      "station_id": "STATION-OLD-A",
+      "actual_position": "旧代机位 A / 样板测量台",
+      "action_fired": true,
+      "fired_at_shift": "CAL-SHIFT-PM-D1",
+      "simulator_action": "open_sample_measurement",
+      "matched_receipt_id": null,
+      "note": "换班前只开过测量动作；现场没有成功测量回执，不能记作已做。"
+    },
+    {
+      "id": "DRILL-FAKE-ZERO",
+      "order_id": "COURSE-FAKE-04",
+      "step": "ZERO_CALIBRATION",
+      "generation": "GEN-PP-OLD",
+      "station_id": "STATION-OLD-A",
+      "actual_position": "旧代机位 A / 纸样校零台",
+      "action_fired": true,
+      "fired_at_shift": "CAL-SHIFT-AM-D1",
+      "simulator_action": "run_old_generation_zero",
+      "matched_receipt_id": "ZR-FAKE-ACTION",
+      "note": "动作确实开过，但回执是 ACTION_ONLY，无成功现场记录。"
+    },
+    {
+      "id": "DRILL-REVOKE-ZERO",
+      "order_id": "COURSE-REVOKE-05",
+      "step": "ZERO_CALIBRATION",
+      "generation": "GEN-PP-OLD",
+      "station_id": "STATION-OLD-A",
+      "actual_position": "旧代机位 A / 纸样校零台",
+      "action_fired": true,
+      "fired_at_shift": "CAL-SHIFT-AM-D1",
+      "simulator_action": "run_old_generation_zero",
+      "matched_receipt_id": "ZERO-OLD-REVOKE-REAL",
+      "note": "早班实证还原：校零真实成功，与许可撤销无关。"
+    }
+  ],
+  "calibration_receipts": [
+    {
+      "id": "ZERO-OLD-AM-REAL",
+      "order_id": "COURSE-CONT-01",
+      "step": "ZERO_CALIBRATION",
+      "generation": "GEN-PP-OLD",
+      "stage": 1,
+      "stages_required": 1,
+      "kind": "ON_SITE_SUCCESS_RECEIPT",
+      "result": "SUCCESS",
+      "success": true,
+      "operator": "CAL-OP-AM-1",
+      "trainee_id": "TRAINEE-DAY-03",
+      "station_id": "STATION-OLD-A",
+      "fixture_id": "FIX-PP-OLD-01",
+      "sample_id": "SAMPLE-PP-ALPHA",
+      "captured_at_shift": "CAL-SHIFT-AM-D1",
+      "captured_at": "CAL-SHIFT-AM-D1 08:40 fictional",
+      "paper_ref": "纸样调校现场记录簿 p.12 / 回执号 ZR-AM-01",
+      "reading": {
+        "zero_offset_mm": 0.0,
+        "tolerance_mm": 0.02,
+        "within": true
+      },
+      "signed_by": "CAL-SUP-AM",
+      "note": "早班在旧代真实校过零并签署成功回执。"
+    },
+    {
+      "id": "ZERO-OLD-REVOKE-REAL",
+      "order_id": "COURSE-REVOKE-05",
+      "step": "ZERO_CALIBRATION",
+      "generation": "GEN-PP-OLD",
+      "stage": 1,
+      "stages_required": 1,
+      "kind": "ON_SITE_SUCCESS_RECEIPT",
+      "result": "SUCCESS",
+      "success": true,
+      "operator": "CAL-OP-AM-1",
+      "trainee_id": "TRAINEE-EVE-07",
+      "station_id": "STATION-OLD-A",
+      "fixture_id": "FIX-PP-OLD-01",
+      "sample_id": "SAMPLE-PP-ALPHA",
+      "captured_at_shift": "CAL-SHIFT-AM-D1",
+      "captured_at": "CAL-SHIFT-AM-D1 08:45 fictional",
+      "paper_ref": "纸样调校现场记录簿 p.13 / 回执号 ZR-AM-02",
+      "reading": {
+        "zero_offset_mm": -0.001,
+        "tolerance_mm": 0.02,
+        "within": true
+      },
+      "signed_by": "CAL-SUP-AM",
+      "note": "反例单还原的早班真实校零实证。"
+    },
+    {
+      "id": "ZR-FAKE-ACTION",
+      "order_id": "COURSE-FAKE-04",
+      "step": "ZERO_CALIBRATION",
+      "generation": "GEN-PP-OLD",
+      "stage": 1,
+      "stages_required": 1,
+      "kind": "ACTION_ONLY",
+      "result": "ACTION_FIRED_NO_SUCCESS_RECEIPT",
+      "success": false,
+      "operator": "SIMULATOR",
+      "trainee_id": "TRAINEE-FAKE-05",
+      "station_id": "STATION-OLD-A",
+      "fixture_id": "FIX-PP-OLD-01",
+      "sample_id": "SAMPLE-PP-DELTA",
+      "captured_at_shift": "CAL-SHIFT-AM-D1",
+      "captured_at": "CAL-SHIFT-AM-D1 08:50 fictional",
+      "paper_ref": null,
+      "reading": null,
+      "signed_by": null,
+      "note": "只在模拟器里开过校零动作；现场没有成功回执。"
+    },
+    {
+      "id": "MEAS-CONT-ALPHA-01",
+      "order_id": "COURSE-CONT-01",
+      "step": "SAMPLE_MEASUREMENT",
+      "generation": "GEN-PP-OLD",
+      "stage": 1,
+      "stages_required": 1,
+      "kind": "ON_SITE_SUCCESS_RECEIPT",
+      "result": "SUCCESS",
+      "success": true,
+      "operator": "TRAIN-OP-D2-1",
+      "trainee_id": "TRAINEE-DAY-03",
+      "station_id": "STATION-OLD-A",
+      "fixture_id": "FIX-PP-OLD-01",
+      "sample_id": "SAMPLE-PP-ALPHA",
+      "captured_at_shift": "CAL-SHIFT-AM-D2",
+      "captured_at": "CAL-SHIFT-AM-D2 fictional",
+      "paper_ref": "测量记录 MR-CONT-01 / 调校现场记录簿 p.21",
+      "reading": {
+        "pattern_offset_mm": 0.018,
+        "tolerance_mm": 0.05,
+        "within": true
+      },
+      "signed_by": "TRAIN-SEAT-D2",
+      "note": "训练席实际推进训练并收取的成功测量记录。"
+    },
+    {
+      "id": "MEAS-DEMO-GAMMA-01",
+      "order_id": "COURSE-DEMO-02",
+      "step": "SAMPLE_MEASUREMENT",
+      "generation": "GEN-PP-OLD",
+      "stage": 1,
+      "stages_required": 1,
+      "kind": "ON_SITE_SUCCESS_RECEIPT",
+      "result": "SUCCESS",
+      "success": true,
+      "operator": "TRAIN-OP-DEMO",
+      "trainee_id": "TRAINEE-DEMO-04",
+      "station_id": "STATION-OLD-A",
+      "fixture_id": "FIX-PP-OLD-01",
+      "sample_id": "SAMPLE-PP-GAMMA",
+      "captured_at_shift": "CAL-SHIFT-AM-D2-LATE",
+      "captured_at": "CAL-SHIFT-AM-D2-LATE fictional",
+      "paper_ref": "演示测量记录 MR-DEMO-02 / 课单附页",
+      "reading": {
+        "pattern_offset_mm": -0.012,
+        "tolerance_mm": 0.05,
+        "within": true
+      },
+      "signed_by": "TRAIN-SEAT-D2",
+      "note": "训练席实际推进训练并收取的成功测量记录。"
+    },
+    {
+      "id": "ZERO-NEW-PM-S1",
+      "order_id": "COURSE-NEW-03",
+      "step": "ZERO_CALIBRATION",
+      "generation": "GEN-PP-NEW",
+      "stage": 1,
+      "stages_required": 2,
+      "kind": "ON_SITE_SUCCESS_RECEIPT",
+      "result": "SUCCESS",
+      "success": true,
+      "operator": "CAL-OP-NEW-1",
+      "trainee_id": "TRAINEE-NEW-02",
+      "station_id": "STATION-NEW-B",
+      "fixture_id": "FIX-PP-NEW-02",
+      "sample_id": "SAMPLE-PP-BETA",
+      "captured_at_shift": "CAL-SHIFT-PM-D2",
+      "captured_at": "CAL-SHIFT-PM-D2 fictional",
+      "paper_ref": "新代校零记录 ZN-PM-01（第一档）",
+      "reading": {
+        "zero_offset_mm": 0.002,
+        "stage": 1,
+        "within": true
+      },
+      "signed_by": "CAL-SUP-D2",
+      "window_id": "SLOTWIN-NEW-PM-D2",
+      "note": "新代校零第 1/2 档成功回执。"
+    },
+    {
+      "id": "ZERO-NEW-PM-S2",
+      "order_id": "COURSE-NEW-03",
+      "step": "ZERO_CALIBRATION",
+      "generation": "GEN-PP-NEW",
+      "stage": 2,
+      "stages_required": 2,
+      "kind": "ON_SITE_SUCCESS_RECEIPT",
+      "result": "SUCCESS",
+      "success": true,
+      "operator": "CAL-OP-NEW-1",
+      "trainee_id": "TRAINEE-NEW-02",
+      "station_id": "STATION-NEW-B",
+      "fixture_id": "FIX-PP-NEW-02",
+      "sample_id": "SAMPLE-PP-BETA",
+      "captured_at_shift": "CAL-SHIFT-PM-D2",
+      "captured_at": "CAL-SHIFT-PM-D2 fictional",
+      "paper_ref": "新代校零记录 ZN-PM-02（第二档）",
+      "reading": {
+        "zero_offset_mm": -0.001,
+        "stage": 2,
+        "within": true
+      },
+      "signed_by": "CAL-SUP-D2",
+      "window_id": "SLOTWIN-NEW-PM-D2",
+      "note": "新代校零第 2/2 档成功回执。"
+    },
+    {
+      "id": "MEAS-NEW-BETA-01",
+      "order_id": "COURSE-NEW-03",
+      "step": "SAMPLE_MEASUREMENT",
+      "generation": "GEN-PP-NEW",
+      "stage": 1,
+      "stages_required": 1,
+      "kind": "ON_SITE_SUCCESS_RECEIPT",
+      "result": "SUCCESS",
+      "success": true,
+      "operator": "TRAIN-OP-NEW",
+      "trainee_id": "TRAINEE-NEW-02",
+      "station_id": "STATION-NEW-B",
+      "fixture_id": "FIX-PP-NEW-02",
+      "sample_id": "SAMPLE-PP-BETA",
+      "captured_at_shift": "CAL-SHIFT-PM-D2",
+      "captured_at": "CAL-SHIFT-PM-D2 fictional",
+      "paper_ref": "新单末次测量记录 MR-NEW-03",
+      "reading": {
+        "pattern_offset_mm": 0.006,
+        "tolerance_mm": 0.05,
+        "within": true
+      },
+      "signed_by": "TRAIN-SEAT-D2",
+      "note": "训练席实际推进训练并收取的成功测量记录。"
+    }
+  ],
+  "paper_records": [
+    {
+      "id": "PAPER-FAKE-BACKFILL",
+      "order_id": "COURSE-FAKE-04",
+      "record_type": "BACKFILLED_ZERO_CLAIM",
+      "claimed_step": "ZERO_CALIBRATION",
+      "claimed_generation": "GEN-PP-OLD",
+      "asserts_completed": true,
+      "filed_at_shift": "CAL-SHIFT-PM-D1",
+      "source": "事后补填的纸面调校记录（无现场回执号）",
+      "paper_ref": "事后补页 p.99（笔迹与早班记录不同）",
+      "accepted_as_evidence": false,
+      "rejection_reason": "任何后补纸面记录都无权把未测/未成功的步骤冒充已办。"
+    }
+  ],
+  "fixture_events": [
+    {
+      "id": "FXEV-CONT-CHECKOUT",
+      "event": "CHECKOUT",
+      "fixture_id": "FIX-PP-OLD-01",
+      "order_id": "COURSE-CONT-01",
+      "trainee_id": "TRAINEE-DAY-03",
+      "at_shift": "CAL-SHIFT-AM-D2",
+      "by": "TRAIN-SEAT-D2",
+      "note": "训练席为课单 COURSE-CONT-01 实际借出治具。"
+    },
+    {
+      "id": "FXEV-CONT-RETURN",
+      "event": "RETURN",
+      "fixture_id": "FIX-PP-OLD-01",
+      "order_id": "COURSE-CONT-01",
+      "trainee_id": "TRAINEE-DAY-03",
+      "return_record_ref": "FR-OLD-01-CONT-01",
+      "condition": "RETURNED_CLEAN",
+      "at_shift": "CAL-SHIFT-AM-D2",
+      "by": "TRAIN-SEAT-D2",
+      "note": "治具交还记录；此后另一堂课可凭本记录借用。"
+    },
+    {
+      "id": "FXEV-DEMO-CHECKOUT",
+      "event": "CHECKOUT",
+      "fixture_id": "FIX-PP-OLD-01",
+      "order_id": "COURSE-DEMO-02",
+      "trainee_id": "TRAINEE-DEMO-04",
+      "at_shift": "CAL-SHIFT-AM-D2-LATE",
+      "by": "TRAIN-SEAT-D2",
+      "note": "训练席为课单 COURSE-DEMO-02 实际借出治具。"
+    },
+    {
+      "id": "FXEV-DEMO-RETURN",
+      "event": "RETURN",
+      "fixture_id": "FIX-PP-OLD-01",
+      "order_id": "COURSE-DEMO-02",
+      "trainee_id": "TRAINEE-DEMO-04",
+      "return_record_ref": "FR-OLD-01-DEMO-02",
+      "condition": "RETURNED_CLEAN",
+      "at_shift": "CAL-SHIFT-AM-D2-LATE",
+      "by": "TRAIN-SEAT-D2",
+      "note": "治具交还记录；此后另一堂课可凭本记录借用。"
+    },
+    {
+      "id": "FXEV-NEW-CHECKOUT",
+      "event": "CHECKOUT",
+      "fixture_id": "FIX-PP-NEW-02",
+      "order_id": "COURSE-NEW-03",
+      "trainee_id": "TRAINEE-NEW-02",
+      "at_shift": "CAL-SHIFT-PM-D2",
+      "by": "TRAIN-SEAT-D2",
+      "note": "训练席为课单 COURSE-NEW-03 实际借出治具。"
+    },
+    {
+      "id": "FXEV-NEW-RETURN",
+      "event": "RETURN",
+      "fixture_id": "FIX-PP-NEW-02",
+      "order_id": "COURSE-NEW-03",
+      "trainee_id": "TRAINEE-NEW-02",
+      "return_record_ref": "FR-NEW-02-NEW-03",
+      "condition": "RETURNED_CLEAN",
+      "at_shift": "CAL-SHIFT-PM-D2",
+      "by": "TRAIN-SEAT-D2",
+      "note": "治具交还记录；此后另一堂课可凭本记录借用。"
+    }
+  ],
+  "takeover_decisions": [
+    {
+      "id": "TAKEOVER-CONT-01",
+      "order_id": "COURSE-CONT-01",
+      "choice": "KEEP_OLD_LINE",
+      "decided_by": "HANDOVER-PREP-DESK",
+      "at_shift": "CAL-SHIFT-AM-D2",
+      "rationale": "早班旧代校零真实成功且业务允许训练件沿旧代完成、该环境是合规独立备用环境；选 A 可少重做并立即完成测样，代价是独占 FIX-PP-OLD-01 至交还，随后另一堂课可凭交还记录使用同一治具。",
+      "evaluation": {
+        "order_id": "COURSE-CONT-01",
+        "options": {
+          "KEEP_OLD_LINE": {
+            "service": "KEEP_OLD_LINE",
+            "name": "接管服务 A：保住一套已按原代校准、可继续履约的局部环境",
+            "feasible": true,
+            "reuses": [
+              "ZERO-OLD-AM-REAL"
+            ],
+            "saves_redo": "旧代校零（单档）真实成功，直接从测样板接续。",
+            "cost": "会独占旧代治具 FIX-PP-OLD-01，直到接续测量完成并提交交还记录；另一堂课必须排在交还之后使用。",
+            "fixture_at_decision": "FREE",
+            "consequence_for_other_class": "只要先完成测量并交还 FIX-PP-OLD-01，COURSE-DEMO-02 即可按时做演示；若占用未还，演示课的治具借用将被拒绝。"
+          },
+          "REBUILD_NEW_LINE": {
+            "service": "REBUILD_NEW_LINE",
+            "name": "接管服务 B：在新代重建调校",
+            "feasible_before_deadline": false,
+            "capacity": {
+              "window_id": "SLOTWIN-NEW-BEFORE-D2",
+              "generation": "GEN-PP-NEW",
+              "capacity_stages": 1,
+              "used_stages": [],
+              "free_stages": 1,
+              "required_stages": 2,
+              "feasible": false
+            },
+            "benefit": "可立即释放旧治具给另一堂课；后来还回的原班测量记录只用于溯源。",
+            "risk": "新校零需要两档，截止前只空一档；新代校准赶不上首张测量申请，最后一次测量只能挂欠（记 DEBT，不得用旧记录顶替）。",
+            "traceability_only_records": [
+              "ZERO-OLD-AM-REAL"
+            ]
+          }
+        },
+        "recommendation": "KEEP_OLD_LINE",
+        "decision_rule": "业务允许训练件沿旧代完成且旧代环境是合规独立备用环境时，优先 A：少重做、可履约，但必须用真实测量+治具交还释放资源；B 仅在新代两档容量齐备时可按时走通，否则如实挂欠。"
+      }
+    },
+    {
+      "id": "TAKEOVER-NEW-03",
+      "order_id": "COURSE-NEW-03",
+      "choice": "REBUILD_NEW_LINE",
+      "decided_by": "HANDOVER-PREP-DESK",
+      "at_shift": "CAL-SHIFT-AM-D2",
+      "rationale": "新单必须在新代重建两档校零；截止前窗口只空一档，上午无法走通，如实挂欠；下午两档齐备后同一新单完成最后一次测量并核销欠单。",
+      "evaluation": {
+        "order_id": "COURSE-NEW-03",
+        "options": {
+          "KEEP_OLD_LINE": {
+            "service": "KEEP_OLD_LINE",
+            "name": "接管服务 A：保住一套已按原代校准、可继续履约的局部环境",
+            "feasible": false,
+            "reuses": [],
+            "saves_redo": "旧代校零（单档）真实成功，直接从测样板接续。",
+            "cost": "会独占旧代治具 FIX-PP-NEW-02，直到接续测量完成并提交交还记录；另一堂课必须排在交还之后使用。",
+            "fixture_at_decision": "FREE",
+            "consequence_for_other_class": "只要先完成测量并交还 FIX-PP-OLD-01，COURSE-DEMO-02 即可按时做演示；若占用未还，演示课的治具借用将被拒绝。"
+          },
+          "REBUILD_NEW_LINE": {
+            "service": "REBUILD_NEW_LINE",
+            "name": "接管服务 B：在新代重建调校",
+            "feasible_before_deadline": false,
+            "capacity": {
+              "window_id": "SLOTWIN-NEW-BEFORE-D2",
+              "generation": "GEN-PP-NEW",
+              "capacity_stages": 1,
+              "used_stages": [],
+              "free_stages": 1,
+              "required_stages": 2,
+              "feasible": false
+            },
+            "benefit": "可立即释放旧治具给另一堂课；后来还回的原班测量记录只用于溯源。",
+            "risk": "新校零需要两档，截止前只空一档；新代校准赶不上首张测量申请，最后一次测量只能挂欠（记 DEBT，不得用旧记录顶替）。",
+            "traceability_only_records": []
+          }
+        },
+        "recommendation": "DEBT_REQUIRED",
+        "decision_rule": "业务允许训练件沿旧代完成且旧代环境是合规独立备用环境时，优先 A：少重做、可履约，但必须用真实测量+治具交还释放资源；B 仅在新代两档容量齐备时可按时走通，否则如实挂欠。"
+      }
+    }
+  ],
+  "handover_reviews": [
+    {
+      "id": "HR-01",
+      "order_id": "COURSE-CONT-01",
+      "issued_by": "HANDOVER-PREP-DESK",
+      "at_shift": "CAL-SHIFT-AM-D2",
+      "verdicts": [
+        {
+          "order_id": "COURSE-CONT-01",
+          "step": "ZERO_CALIBRATION",
+          "checkpoint_id": "CP-ZERO-OLD",
+          "checkpoint_label": "旧代校零（早班真实回执）",
+          "generation": "GEN-PP-OLD",
+          "verdict": "REUSABLE",
+          "complete": true,
+          "evidence_ids": [
+            "DRILL-CONT-ZERO",
+            "ZERO-OLD-AM-REAL"
+          ],
+          "cross_generation_records": [],
+          "drill_action_fired": true,
+          "actual_station": "旧代机位 A / 纸样校零台",
+          "reason": "同一代 GEN-PP-OLD 已有成功现场回执 ['ZERO-OLD-AM-REAL']，演练动作、实际机位与现场记录一致；跨班可沿用，不必重做。",
+          "signed_by_seat": "HANDOVER-PREP-DESK",
+          "at_shift": "CAL-SHIFT-AM-D2"
+        },
+        {
+          "order_id": "COURSE-CONT-01",
+          "step": "SAMPLE_MEASUREMENT",
+          "checkpoint_id": "CP-MEASURE-SAMPLE-OLD",
+          "checkpoint_label": "旧代测样板（接续起点）",
+          "generation": "GEN-PP-OLD",
+          "verdict": "NOT_STARTED",
+          "complete": false,
+          "evidence_ids": [
+            "DRILL-CONT-MEASURE"
+          ],
+          "cross_generation_records": [],
+          "drill_action_fired": true,
+          "actual_station": "旧代机位 A / 样板测量台",
+          "reason": "测量尚未取得成功记录；这是接续动作的下一个检查点。",
+          "signed_by_seat": "HANDOVER-PREP-DESK",
+          "at_shift": "CAL-SHIFT-AM-D2"
+        }
+      ],
+      "resume_checkpoint": {
+        "checkpoint_id": "CP-MEASURE-SAMPLE-OLD",
+        "checkpoint_label": "旧代测样板（接续起点）",
+        "step": "SAMPLE_MEASUREMENT",
+        "generation": "GEN-PP-OLD",
+        "verdict": "NOT_STARTED",
+        "instruction": "第二天从检查点 CP-MEASURE-SAMPLE-OLD（旧代测样板（接续起点））接着做；此前可沿用的旧代校零不得在新代自动生效。"
+      }
+    },
+    {
+      "id": "HR-02",
+      "order_id": "COURSE-DEMO-02",
+      "issued_by": "HANDOVER-PREP-DESK",
+      "at_shift": "CAL-SHIFT-AM-D2",
+      "verdicts": [
+        {
+          "order_id": "COURSE-DEMO-02",
+          "step": "SAMPLE_MEASUREMENT",
+          "checkpoint_id": "CP-DEMO-MEAS-OLD",
+          "checkpoint_label": "",
+          "generation": "GEN-PP-OLD",
+          "verdict": "NOT_STARTED",
+          "complete": false,
+          "evidence_ids": [],
+          "cross_generation_records": [],
+          "drill_action_fired": false,
+          "actual_station": "旧代调校机位 A（实际机位）",
+          "reason": "测量尚未取得成功记录；这是接续动作的下一个检查点。",
+          "signed_by_seat": "HANDOVER-PREP-DESK",
+          "at_shift": "CAL-SHIFT-AM-D2"
+        }
+      ],
+      "resume_checkpoint": {
+        "checkpoint_id": "CP-DEMO-MEAS-OLD",
+        "checkpoint_label": "",
+        "step": "SAMPLE_MEASUREMENT",
+        "generation": "GEN-PP-OLD",
+        "verdict": "NOT_STARTED",
+        "instruction": "第二天从检查点 CP-DEMO-MEAS-OLD（）接着做；此前可沿用的旧代校零不得在新代自动生效。"
+      }
+    },
+    {
+      "id": "HR-03",
+      "order_id": "COURSE-NEW-03",
+      "issued_by": "HANDOVER-PREP-DESK",
+      "at_shift": "CAL-SHIFT-AM-D2",
+      "verdicts": [
+        {
+          "order_id": "COURSE-NEW-03",
+          "step": "ZERO_CALIBRATION",
+          "checkpoint_id": "CP-ZERO-NEW-STAGE-1",
+          "checkpoint_label": "新代校零·第一档",
+          "generation": "GEN-PP-NEW",
+          "verdict": "NOT_STARTED",
+          "complete": false,
+          "evidence_ids": [],
+          "cross_generation_records": [],
+          "drill_action_fired": false,
+          "actual_station": "新代调校机位 B（实际机位）",
+          "reason": "没有任何该步的成功现场记录；从该检查点开始做。",
+          "signed_by_seat": "HANDOVER-PREP-DESK",
+          "at_shift": "CAL-SHIFT-AM-D2"
+        },
+        {
+          "order_id": "COURSE-NEW-03",
+          "step": "SAMPLE_MEASUREMENT",
+          "checkpoint_id": "CP-MEASURE-SAMPLE-NEW",
+          "checkpoint_label": "新代末次测量",
+          "generation": "GEN-PP-NEW",
+          "verdict": "NOT_STARTED",
+          "complete": false,
+          "evidence_ids": [],
+          "cross_generation_records": [],
+          "drill_action_fired": false,
+          "actual_station": "新代调校机位 B（实际机位）",
+          "reason": "测量尚未取得成功记录；这是接续动作的下一个检查点。",
+          "signed_by_seat": "HANDOVER-PREP-DESK",
+          "at_shift": "CAL-SHIFT-AM-D2"
+        }
+      ],
+      "resume_checkpoint": {
+        "checkpoint_id": "CP-ZERO-NEW-STAGE-1",
+        "checkpoint_label": "新代校零·第一档",
+        "step": "ZERO_CALIBRATION",
+        "generation": "GEN-PP-NEW",
+        "verdict": "NOT_STARTED",
+        "instruction": "第二天从检查点 CP-ZERO-NEW-STAGE-1（新代校零·第一档）接着做；此前可沿用的旧代校零不得在新代自动生效。"
+      }
+    },
+    {
+      "id": "HR-04",
+      "order_id": "COURSE-FAKE-04",
+      "issued_by": "HANDOVER-PREP-DESK",
+      "at_shift": "CAL-SHIFT-AM-D2",
+      "verdicts": [
+        {
+          "order_id": "COURSE-FAKE-04",
+          "step": "ZERO_CALIBRATION",
+          "checkpoint_id": "CP-ZERO-OLD",
+          "checkpoint_label": "旧代校零（早班真实回执）",
+          "generation": "GEN-PP-OLD",
+          "verdict": "REDO",
+          "complete": false,
+          "evidence_ids": [
+            "DRILL-FAKE-ZERO",
+            "PAPER-FAKE-BACKFILL",
+            "ZR-FAKE-ACTION"
+          ],
+          "cross_generation_records": [],
+          "drill_action_fired": true,
+          "actual_station": "旧代机位 A / 纸样校零台",
+          "reason": "只有开过动作的记录或后补纸面声称，没有成功现场回执；按‘单纯开过动作、现场无成功回执不算已做’，该步应重做。",
+          "signed_by_seat": "HANDOVER-PREP-DESK",
+          "at_shift": "CAL-SHIFT-AM-D2"
+        },
+        {
+          "order_id": "COURSE-FAKE-04",
+          "step": "SAMPLE_MEASUREMENT",
+          "checkpoint_id": "CP-MEASURE-SAMPLE-OLD",
+          "checkpoint_label": "旧代测样板（接续起点）",
+          "generation": "GEN-PP-OLD",
+          "verdict": "NOT_STARTED",
+          "complete": false,
+          "evidence_ids": [],
+          "cross_generation_records": [],
+          "drill_action_fired": false,
+          "actual_station": "旧代调校机位 A（实际机位）",
+          "reason": "测量尚未取得成功记录；这是接续动作的下一个检查点。",
+          "signed_by_seat": "HANDOVER-PREP-DESK",
+          "at_shift": "CAL-SHIFT-AM-D2"
+        }
+      ],
+      "resume_checkpoint": {
+        "checkpoint_id": "CP-ZERO-OLD",
+        "checkpoint_label": "旧代校零（早班真实回执）",
+        "step": "ZERO_CALIBRATION",
+        "generation": "GEN-PP-OLD",
+        "verdict": "REDO",
+        "instruction": "第二天从检查点 CP-ZERO-OLD（旧代校零（早班真实回执））接着做；此前可沿用的旧代校零不得在新代自动生效。"
+      }
+    },
+    {
+      "id": "HR-05",
+      "order_id": "COURSE-REVOKE-05",
+      "issued_by": "HANDOVER-PREP-DESK",
+      "at_shift": "CAL-SHIFT-AM-D2",
+      "verdicts": [
+        {
+          "order_id": "COURSE-REVOKE-05",
+          "step": "ZERO_CALIBRATION",
+          "checkpoint_id": "CP-ZERO-OLD",
+          "checkpoint_label": "旧代校零（早班真实回执）",
+          "generation": "GEN-PP-OLD",
+          "verdict": "REUSABLE",
+          "complete": true,
+          "evidence_ids": [
+            "DRILL-REVOKE-ZERO",
+            "ZERO-OLD-REVOKE-REAL"
+          ],
+          "cross_generation_records": [],
+          "drill_action_fired": true,
+          "actual_station": "旧代机位 A / 纸样校零台",
+          "reason": "同一代 GEN-PP-OLD 已有成功现场回执 ['ZERO-OLD-REVOKE-REAL']，演练动作、实际机位与现场记录一致；跨班可沿用，不必重做。",
+          "signed_by_seat": "HANDOVER-PREP-DESK",
+          "at_shift": "CAL-SHIFT-AM-D2"
+        },
+        {
+          "order_id": "COURSE-REVOKE-05",
+          "step": "SAMPLE_MEASUREMENT",
+          "checkpoint_id": "CP-MEASURE-SAMPLE-OLD",
+          "checkpoint_label": "旧代测样板（接续起点）",
+          "generation": "GEN-PP-OLD",
+          "verdict": "NOT_STARTED",
+          "complete": false,
+          "evidence_ids": [],
+          "cross_generation_records": [],
+          "drill_action_fired": false,
+          "actual_station": "旧代调校机位 A（实际机位）",
+          "reason": "测量尚未取得成功记录；这是接续动作的下一个检查点。",
+          "signed_by_seat": "HANDOVER-PREP-DESK",
+          "at_shift": "CAL-SHIFT-AM-D2"
+        }
+      ],
+      "resume_checkpoint": {
+        "checkpoint_id": "CP-MEASURE-SAMPLE-OLD",
+        "checkpoint_label": "旧代测样板（接续起点）",
+        "step": "SAMPLE_MEASUREMENT",
+        "generation": "GEN-PP-OLD",
+        "verdict": "NOT_STARTED",
+        "instruction": "第二天从检查点 CP-MEASURE-SAMPLE-OLD（旧代测样板（接续起点））接着做；此前可沿用的旧代校零不得在新代自动生效。"
+      }
+    }
+  ],
+  "signoffs": [
+    {
+      "id": "SIGN-CONT-ZERO-ACK",
+      "order_id": "COURSE-CONT-01",
+      "step": "ZERO_CALIBRATION",
+      "checkpoint_id": "CP-ZERO-OLD",
+      "signed_by": "TRAIN-SEAT-D2",
+      "at_shift": "CAL-SHIFT-AM-D2",
+      "evidence_ids": [
+        "ZERO-OLD-AM-REAL"
+      ],
+      "verdict": "SIGNED_COMPLETE",
+      "note": "训练席核对 ZERO-OLD-AM-REAL 与接班 REUSABLE 签核，确认旧代校零沿用。"
+    },
+    {
+      "id": "SIGN-CONT-MEAS",
+      "order_id": "COURSE-CONT-01",
+      "step": "SAMPLE_MEASUREMENT",
+      "checkpoint_id": "CP-MEASURE-SAMPLE-OLD",
+      "signed_by": "TRAIN-SEAT-D2",
+      "at_shift": "CAL-SHIFT-AM-D2",
+      "evidence_ids": [
+        "MEAS-CONT-ALPHA-01"
+      ],
+      "verdict": "SIGNED_COMPLETE",
+      "note": "收取 MEAS-CONT-ALPHA-01 成功测量记录，签接续批最后一步。"
+    },
+    {
+      "id": "SIGN-DEMO-MEAS",
+      "order_id": "COURSE-DEMO-02",
+      "step": "SAMPLE_MEASUREMENT",
+      "checkpoint_id": "CP-DEMO-MEAS-OLD",
+      "signed_by": "TRAIN-SEAT-D2",
+      "at_shift": "CAL-SHIFT-AM-D2-LATE",
+      "evidence_ids": [
+        "MEAS-DEMO-GAMMA-01"
+      ],
+      "verdict": "SIGNED_COMPLETE",
+      "note": "旧代治具在接续交还后借出，完成本堂课一次演示并签过。"
+    },
+    {
+      "id": "SIGN-NEW-ZERO",
+      "order_id": "COURSE-NEW-03",
+      "step": "ZERO_CALIBRATION",
+      "checkpoint_id": "CP-ZERO-NEW-STAGE-1",
+      "signed_by": "TRAIN-SEAT-D2",
+      "at_shift": "CAL-SHIFT-PM-D2",
+      "evidence_ids": [
+        "ZERO-NEW-PM-S1",
+        "ZERO-NEW-PM-S2"
+      ],
+      "verdict": "SIGNED_COMPLETE",
+      "note": "两档成功回执齐备，签新代校零。"
+    },
+    {
+      "id": "SIGN-NEW-MEAS",
+      "order_id": "COURSE-NEW-03",
+      "step": "SAMPLE_MEASUREMENT",
+      "checkpoint_id": "CP-MEASURE-SAMPLE-NEW",
+      "signed_by": "TRAIN-SEAT-D2",
+      "at_shift": "CAL-SHIFT-PM-D2",
+      "evidence_ids": [
+        "MEAS-NEW-BETA-01"
+      ],
+      "verdict": "SIGNED_COMPLETE",
+      "note": "权限、时间、治具齐备，完成并签新单最后一次测量。"
+    }
+  ],
+  "denials": [
+    {
+      "id": "DENY-NEW-AM-CAP",
+      "order_id": "COURSE-NEW-03",
+      "code": "ZERO_SLOTS_SHORT",
+      "message": "morning new-gen zero infeasible: required=2 free=1; debt opened.",
+      "recorded_by": "TRAIN-SEAT-D2",
+      "at_shift": "CAL-SHIFT-AM-D2"
+    },
+    {
+      "id": "DENY-FAKE-SIGN",
+      "order_id": "COURSE-FAKE-04",
+      "code": "EVIDENCE_NOT_DONE",
+      "message": "training seat refused to sign the unverified morning zero: cannot sign ZERO_CALIBRATION for COURSE-FAKE-04: no successful on-site evidence (evidence=[])",
+      "recorded_by": "TRAIN-SEAT-D2",
+      "at_shift": "CAL-SHIFT-AM-D2"
+    },
+    {
+      "id": "DENY-PERM-MEAS-REVOKE-ALPHA-ATTEMPT",
+      "order_id": "COURSE-REVOKE-05",
+      "code": "PERMISSION_REVOKED",
+      "message": "trainee TRAINEE-EVE-07 lacks current SAMPLE_MEASUREMENT permission on SAMPLE:SAMPLE-PP-ALPHA (events ['PERM-E7-ALPHA-GRANT', 'PERM-E7-ALPHA-REVOKE'])",
+      "recorded_by": "TRAIN-SEAT-D2",
+      "at_shift": "CAL-SHIFT-AM-D2"
+    },
+    {
+      "id": "DENY-REVOKE-SIGN",
+      "order_id": "COURSE-REVOKE-05",
+      "code": "PERMISSION_REVOKED",
+      "message": "training seat cannot sign pass after isolated permission revocation: cannot sign SAMPLE_MEASUREMENT for COURSE-REVOKE-05: no successful on-site evidence (evidence=[])",
+      "recorded_by": "TRAIN-SEAT-D2",
+      "at_shift": "CAL-SHIFT-AM-D2"
+    }
+  ],
+  "debts": [
+    {
+      "id": "DEBT-NEW-03-AM",
+      "order_id": "COURSE-NEW-03",
+      "code": "ZERO_SLOTS_SHORT",
+      "status": "FULFILLED",
+      "reason": "新代校零需两档；到首张测量申请截止 DEADLINE-MEAS-AM-D2 前窗口仅空 1 档，无法在截止前完成校零与最后一次测量；按规则挂欠，不用旧代记录顶替。",
+      "opened_at_shift": "CAL-SHIFT-AM-D2",
+      "deadline_id": "DEADLINE-MEAS-AM-D2",
+      "carried_to_shift": "CAL-SHIFT-PM-D2",
+      "status_history": [
+        {
+          "status": "OPEN",
+          "at": "CAL-SHIFT-AM-D2",
+          "reason": "新代校零需两档；到首张测量申请截止 DEADLINE-MEAS-AM-D2 前窗口仅空 1 档，无法在截止前完成校零与最后一次测量；按规则挂欠，不用旧代记录顶替。"
+        },
+        {
+          "status": "FULFILLED",
+          "at": "CAL-SHIFT-PM-D2",
+          "reason": "下午两档齐备且权限/治具齐，同一新单完成末次测量，挂欠核销；欠单历史保留。"
+        }
+      ],
+      "fulfilled_at_shift": "CAL-SHIFT-PM-D2",
+      "resolved_evidence_ids": [
+        "ZERO-NEW-PM-S1",
+        "ZERO-NEW-PM-S2",
+        "MEAS-NEW-BETA-01",
+        "SIGN-NEW-MEAS"
+      ]
+    }
+  ]
+}

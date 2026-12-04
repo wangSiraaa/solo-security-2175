@@ -12,6 +12,7 @@ from .models import ClosureKind
 from .rules import issue_closure, refresh_ticket_status, verify_closure
 from .seed import DEFAULT_PATH, build_seed
 from .views import answer_payload, engineer_board, format_dossier, machine_dossier
+from . import calibration
 
 
 def _desk(args: argparse.Namespace) -> Desk:
@@ -305,6 +306,51 @@ def cmd_advance(args: argparse.Namespace) -> int:
     return 0
 
 
+# ---------------------------------------------------------------------------
+# Named paper-pattern calibration continuation service
+# ---------------------------------------------------------------------------
+
+
+def _calib_data_path(args: argparse.Namespace) -> str:
+    """Resolve the calibration ledger path.
+
+    The top-level parser's ``--data`` defaults to the remediation desk file
+    (``data/desk.json``); for the calibration service an omitted ``--data``
+    must mean ``data/calibration.json``.  An explicit different path (before
+    or after the calib subcommand) is forwarded.
+    """
+    data = getattr(args, "data", None)
+    if data and Path(data).resolve() != Path(DEFAULT_PATH).resolve():
+        return data
+    return str(calibration.DEFAULT_CALIB_PATH)
+
+
+def _calib_argv(args: argparse.Namespace, action: str) -> list[str]:
+    argv = [action, "--data", _calib_data_path(args)]
+    if getattr(args, "json", False):
+        argv += ["--json"]
+    return argv
+
+
+def cmd_calib_seed(args: argparse.Namespace) -> int:
+    argv = ["seed", "--data", _calib_data_path(args)]
+    desk_data = getattr(args, "desk_data", "") or str(calibration.DEFAULT_DESK_PATH)
+    argv += ["--desk-data", desk_data]
+    return calibration.main(argv)
+
+
+def cmd_calib_run(args: argparse.Namespace) -> int:
+    return calibration.main(_calib_argv(args, "run"))
+
+
+def cmd_calib_handover(args: argparse.Namespace) -> int:
+    return calibration.main(_calib_argv(args, "handover"))
+
+
+def cmd_calib_verify(args: argparse.Namespace) -> int:
+    return calibration.main(_calib_argv(args, "verify"))
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="desk", description="Offline fictional remediation desk")
     parser.add_argument("--data", default=str(DEFAULT_PATH), help="JSON data file")
@@ -418,6 +464,23 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("advance", help="set current shift")
     p.add_argument("shift")
     p.set_defaults(func=cmd_advance)
+
+    # Named paper-pattern calibration continuation service (纸样调校续办).
+    p = sub.add_parser("calib-seed", help="seed the paper-pattern calibration handover ledger")
+    p.add_argument("--desk-data", default="", help="remediation desk JSON for evidence grounding")
+    p.set_defaults(func=cmd_calib_seed)
+
+    p = sub.add_parser("calib-run", help="actually process the day-2 calibration orders and save")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_calib_run)
+
+    p = sub.add_parser("calib-handover", help="show reusable/redo checkpoint verdicts")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_calib_handover)
+
+    p = sub.add_parser("calib-verify", help="verify canonical calibration invariants")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_calib_verify)
 
     # Allow the convenient ``desk show M --data file`` ordering as well.
     seen_parsers: set[int] = set()
